@@ -1,0 +1,1689 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>El Naufragio — Food & Drinks · Mazatlán</title>
+    <meta
+      name="description"
+      content="Desayunos, cocina de mar y mixología de autor en Marina Mazatlán. Lo único que querrás encontrar en una isla desierta."
+    />
+    <meta property="og:title" content="El Naufragio — Food & Drinks" />
+    <meta
+      property="og:description"
+      content="Reserva tu mesa y vive una experiencia gastronómica única frente a la Marina."
+    />
+    <meta
+      property="og:image"
+      content="https://imagetourl.cloud/bjr7rbwd.webp"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Josefin+Sans:wght@300;400;600&family=Dancing+Script:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Josefin+Sans:wght@300;400;600&family=Dancing+Script:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "El Naufragio — Food & Drinks",
+        "image": "https://imagetourl.cloud/bwh5exr4.webp",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Blvd. Marina Mazatlan 2205-local #12",
+          "addressLocality": "Mazatlán",
+          "addressRegion": "Sinaloa",
+          "postalCode": "82103",
+          "addressCountry": "MX"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 23.27032,
+          "longitude": -106.45419
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- CURSOR (desktop) -->
+    <div class="cursor" id="cur"></div>
+    <div class="cursor-ring" id="curRing"></div>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#nosotros" onclick="closeMobile()">Nosotros</a>
+      <a href="#menu" onclick="closeMobile()">Menú</a>
+      <a href="#galeria" onclick="closeMobile()">Galería</a>
+      <a href="#reserva" onclick="closeMobile()">Reservar</a>
+      <a href="#reserva" class="m-res" onclick="closeMobile()"
+        >Reservar Mesa →</a
+      >
+    </div>
+
+    <!-- NAV -->
+    <nav id="nav">
+      <div class="nav-inner">
+        <div class="nav-logo">
+          <a id="nav-logo-link" href="#inicio">
+            <img src="./img/header-corner.webp" alt="El Naufragio"
+          /></a>
+        </div>
+        <ul class="nav-links">
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#menu">Menú</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#reserva">Reservar</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-bg"></div>
+      <div class="particles" id="particles"></div>
+      <div class="hero-rings"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Marina Mazatlán · Est. 2023 · Food & Drinks</p>
+        <div class="hero-logo-wrap">
+          <div class="hero-glow"></div>
+          <img src="./img/header.webp" alt="El Naufragio" class="hero-logo" />
+        </div>
+        <div class="tl-wrap">
+          <div class="tl"></div>
+          <p class="hero-loc">Mazatlán · Sinaloa · México</p>
+          <div class="tl r"></div>
+        </div>
+        <div class="hero-btns">
+          <a href="#menu" class="btn-hp">Explorar Menú</a>
+          <a href="#reserva" class="btn-hs">Reservar Mesa</a>
+        </div>
+      </div>
+      <div
+        class="scroll-hint"
+        onclick="
+          document
+            .getElementById('numeros')
+            .scrollIntoView({ behavior: 'smooth' })
+        "
+      >
+        <span>Descubrir</span>
+        <div class="scroll-bar"></div>
+      </div>
+      <div class="wave-bot">
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none" fill="#364757">
+          <path
+            d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60Z"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- NUMBERS -->
+    <div class="numbers reveal" id="numeros">
+      <div class="num-item">
+        <p class="num-val" data-target="2">0</p>
+        <p class="num-label">Años de experiencia</p>
+      </div>
+      <div class="num-item">
+        <p class="num-val" data-target="48">0</p>
+        <p class="num-label">Platillos en menú</p>
+      </div>
+      <div class="num-item">
+        <p class="num-val" data-target="12">0</p>
+        <p class="num-label">Cócteles de autor</p>
+      </div>
+      <div class="num-item">
+        <p class="num-val" data-target="5">0</p>
+        <p class="num-label">Estrellas promedio</p>
+      </div>
+    </div>
+
+    <!-- NOSOTROS -->
+    <section class="sec nosotros" id="nosotros">
+      <div class="reveal-l">
+        <p class="sec-label">Nuestra Historia</p>
+        <h2 class="sec-title">
+          Un refugio de sabores<br /><em>en alta mar</em>
+        </h2>
+        <div class="divider"></div>
+        <p>
+          Descubre la calidez hogareña reinventada en nuestro restaurante, un
+          espacio donde la tradición familiar cobra vida en cada rincón y el
+          tiempo se detiene para disfrutar cada bocado.
+        </p>
+        <p>
+          Desde el amanecer hasta el anochecer, nos adaptamos al ritmo del sol:
+          desayunos que evocan recuerdos de infancia hasta platillos nocturnos
+          que son un festín para los sentidos.
+        </p>
+        <p>
+          Ingredientes de la más alta calidad, énfasis en frescura local y
+          mixología de autor que convierte cada visita en una aventura única e
+          irrepetible.
+        </p>
+        <div class="attrs">
+          <div class="attr">
+            <div class="attr-icon">🎨</div>
+            <p class="attr-text">Arte Local</p>
+          </div>
+          <div class="attr">
+            <div class="attr-icon">🌿</div>
+            <p class="attr-text">Ingredientes frescos</p>
+          </div>
+          <div class="attr">
+            <div class="attr-icon">👨‍👩‍👧</div>
+            <p class="attr-text">Ambiente familiar</p>
+          </div>
+          <div class="attr">
+            <div class="attr-icon">🍹</div>
+            <p class="attr-text">Mixología de autor</p>
+          </div>
+          <div class="attr">
+            <div class="attr-icon">🍽️</div>
+            <p class="attr-text">Emplatado artístico</p>
+          </div>
+          <div class="attr">
+            <div class="attr-icon">🤝</div>
+            <p class="attr-text">Sentido humano</p>
+          </div>
+        </div>
+        <a href="#reserva" class="btn-hp btn-mt">Visítanos hoy</a>
+      </div>
+      <div class="nos-visual reveal-r delay-1">
+        <img
+          src="./img/header-corner.webp"
+          alt="Recurso-6"
+          class="nos-logo-img"
+        />
+        <div class="nos-quote">
+          <p class="nos-quote-text">
+            "Lo único que querrás encontrar en una isla desierta"
+          </p>
+          <p class="nos-quote-sub">El Naufragio · Mazatlán, Sinaloa</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU REAL -->
+    <section class="sec menu-sec" id="menu">
+      <div class="menu-head reveal">
+        <div>
+          <p class="sec-label">Gastronomía</p>
+          <h2 class="sec-title">Nuestro <em>menú</em></h2>
+        </div>
+        <div class="menu-tabs" role="tablist">
+          <button
+            class="tab active"
+            data-tab="des"
+            onclick="switchTab('des', this)"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-des"
+          >
+            <span>Desayunos</span>
+          </button>
+          <button
+            class="tab"
+            data-tab="com"
+            onclick="switchTab('com', this)"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-com"
+          >
+            <span>Comidas</span>
+          </button>
+          <button
+            class="tab"
+            data-tab="bar"
+            onclick="switchTab('bar', this)"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-bar"
+          >
+            <span>Bar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ══ DESAYUNOS ══ -->
+      <div
+        class="menu-panel active"
+        id="panel-des"
+        role="tabpanel"
+        aria-labelledby="tab-des"
+      >
+        <div class="menu-category">
+          <div class="cat-header">
+            <p class="cat-name">El Asalto Mañanero — Chilaquiles</p>
+            <div class="cat-line"></div>
+          </div>
+          <div class="cat-grid">
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Chilaquiles Tradicionales</p>
+                <p class="m-price">$155</p>
+              </div>
+              <p class="m-desc">
+                Salsa a escoger, huevo, frijoles refritos, queso, crema y
+                aguacate.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span>
+                <span class="m-tag popular">Más pedido</span>
+              </div>
+            </article>
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Tetelas Naufragio</p>
+                <p class="m-price">$185</p>
+              </div>
+              <p class="m-desc">
+                Tetelas de queso fresco, cebolla y cilantro. Salsa de chile
+                guajillo, huevo, queso, crema, frijoles refritos y aguacate.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span
+                ><span class="m-tag chef">Regional</span>
+              </div>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Chilaquiles de la Capitana</p>
+                <p class="m-price">$195</p>
+              </div>
+              <p class="m-desc">
+                Totopos en salsa de guajillo, queso Oaxaca, crema, chilorio,
+                cebolla, cilantro y huevo.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag nuevo">Especialidad</span>
+              </div>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">El Naufragio del Cerdo</p>
+                <p class="m-price">$165</p>
+              </div>
+              <p class="m-desc">
+                Totopos en salsa verde, queso, crema, chicharrón de cerdo,
+                frijoles refritos y huevo.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag popular">Chef's Pick</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <div class="cat-header">
+            <p class="cat-name">
+              Botín de la Costa Dulce — Toasts & Sándwiches
+            </p>
+            <div class="cat-line"></div>
+          </div>
+          <div class="cat-grid">
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Toast de Aguacate</p>
+                <p class="m-price">$175</p>
+              </div>
+              <p class="m-desc">
+                Pan de masa madre, crema de garbanzo, hojas de espinaca, aceite
+                de chile.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span
+                ><span class="m-tag popular">Top ventas</span>
+              </div>
+            </article>
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Toast del Capitán</p>
+                <p class="m-price">$180</p>
+              </div>
+              <p class="m-desc">
+                Pan de masa madre, salsa de aguacate, arrachera, chicharrón y
+                cebolla morada.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span
+                ><span class="m-tag nuevo">Exclusivo</span>
+              </div>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Toast Ibérico</p>
+                <p class="m-price">$180</p>
+              </div>
+              <p class="m-desc">
+                Pan de masa madre, cremoso de vainilla, jamón serrano, fresas,
+                balsámica y nueces.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Toast Provenzal</p>
+                <p class="m-price">$125</p>
+              </div>
+              <p class="m-desc">
+                Pan de masa madre, aceite de oliva, tomate, albahaca y
+                balsámico.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Pan amb Tomàquet</p>
+                <p class="m-price">$135</p>
+              </div>
+              <p class="m-desc">
+                Pan de masa madre, ralladura de tomate, aceite de oliva, jamón
+                serrano y huevo estrellado.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Croissant de Huevo y Tocino</p>
+                <p class="m-price">$145</p>
+              </div>
+              <p class="m-desc">
+                Croissant, huevo revuelto, tocino, aguacate, espinaca y queso
+                crema.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Sándwich Montecristo</p>
+                <p class="m-price">$165</p>
+              </div>
+              <p class="m-desc">
+                Pan de la casa, jamón, queso manchego y papas de la casa.
+              </p>
+            </article>
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Sándwich de Arrachera</p>
+                <p class="m-price">$225</p>
+              </div>
+              <p class="m-desc">
+                Pan de la casa, arrachera, mix de lechugas, tomate asado,
+                cebolla caramelizada, papas a la francesa y salsa de aguacate.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span
+                ><span class="m-tag popular">Más pedido</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <div class="cat-header">
+            <p class="cat-name">Lo Dulce — Hotcakes & Pan</p>
+            <div class="cat-line"></div>
+          </div>
+          <div class="cat-grid">
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Nuestros Hotcakes</p>
+                <p class="m-price">$155</p>
+              </div>
+              <p class="m-desc">
+                Miel de abeja, crema batida y compota de frutos rojos.
+              </p>
+              <div class="m-tags"><span class="m-tag popular">Dulce</span></div>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Pan Francés</p>
+                <p class="m-price">$145</p>
+              </div>
+              <p class="m-desc">
+                Pan brioche de la casa, crema batida, compota de manzana y
+                canela.
+              </p>
+              <div class="m-tags"><span class="m-tag popular">Dulce</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <div class="cat-header">
+            <p class="cat-name">El Arsenal del Carpintero — Huevos</p>
+            <div class="cat-line"></div>
+          </div>
+          <div class="cat-grid">
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Huevos Campiranos</p>
+                <p class="m-price">$150</p>
+              </div>
+              <p class="m-desc">
+                Dos huevos, machaca a la mexicana, frijoles refritos y
+                tortillas.
+              </p>
+            </article>
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Huevos Rotos</p>
+                <p class="m-price">$185</p>
+              </div>
+              <p class="m-desc">
+                Dos huevos, papas de la casa, chorizo o jamón serrano, aceite de
+                oliva, queso manchego y tocino.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span
+                ><span class="m-tag popular">Top ventas</span>
+              </div>
+            </article>
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Huevos Naufragio</p>
+                <p class="m-price">$165</p>
+              </div>
+              <p class="m-desc">
+                Dos huevos, salsa de chile guajillo y chilorio de cerdo criollo.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span
+                ><span class="m-tag chef">Regional</span>
+              </div>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Frittata Mediterránea</p>
+                <p class="m-price">$175</p>
+              </div>
+              <p class="m-desc">
+                Huevo, cebolla, espinaca, queso mozzarella, queso azul y tomate
+                deshidratado.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag nuevo">Exclusivo</span>
+              </div>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">El Americano</p>
+                <p class="m-price">$180</p>
+              </div>
+              <p class="m-desc">
+                Dos huevos, salchicha ahumada, tocino ahumado, jamón, papas de
+                la casa, hotcake o pan tostado.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Huevos Divorciados</p>
+                <p class="m-price">$155</p>
+              </div>
+              <p class="m-desc">
+                Dos huevos montados, salsa roja y verde, frijoles refritos y
+                chorizo.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Omelette del Contramaestre</p>
+                <p class="m-price">$180</p>
+              </div>
+              <p class="m-desc">
+                Tres huevos, espinaca, queso crema, jamón de pavo, crema de
+                chipotle, crema y pan tostado.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Omelette del Vergel Secreto</p>
+                <p class="m-price">$130</p>
+              </div>
+              <p class="m-desc">
+                Tres huevos, pimiento de colores, champiñones, espinaca,
+                mozzarella y papas de la casa.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ COMIDAS ══ -->
+      <div
+        class="menu-panel"
+        id="panel-com"
+        role="tabpanel"
+        aria-labelledby="tab-com"
+      >
+        <div class="menu-category">
+          <div class="cat-header">
+            <p class="cat-name">Oasis entre las Olas — Entradas</p>
+            <div class="cat-line"></div>
+          </div>
+          <div class="cat-grid">
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Chicharrón de Ribeye</p>
+                <p class="m-price">$165</p>
+              </div>
+              <p class="m-desc">
+                Chicharrón de Rib-eye sobre guacamole, acompañado con tortillas.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span
+                ><span class="m-tag popular">Chef's Pick</span>
+              </div>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Tomates Cherry Rostizados</p>
+                <p class="m-price">$135</p>
+              </div>
+              <p class="m-desc">
+                Tomates cherry rostizados con mozzarella y bruschetta.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Papas Bravas</p>
+                <p class="m-price">$175</p>
+              </div>
+              <p class="m-desc">
+                Papas cambray bañadas en salsa brava con fritura de jamón
+                serrano.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Papas Trufatas</p>
+                <p class="m-price">$110</p>
+              </div>
+              <p class="m-desc">
+                Papas a la francesa con aceite de trufa, ralladura de parmesano
+                y mayonesa habanero.
+              </p>
+            </article>
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Camarones Roca</p>
+                <p class="m-price">$220</p>
+              </div>
+              <p class="m-desc">
+                Camarón capeado sobre cama de lechugas y arroz a la mantequilla.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span
+                ><span class="m-tag nuevo">Del mar</span>
+              </div>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Fish &amp; Chips</p>
+                <p class="m-price">$155</p>
+              </div>
+              <p class="m-desc">
+                Capeado de pesca del día, papas a la francesa, ensalada de col y
+                aderezo chipotle.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <div class="cat-header">
+            <p class="cat-name">Primer Escala — Ensaladas</p>
+            <div class="cat-line"></div>
+          </div>
+          <div class="cat-grid">
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Primavera</p>
+                <p class="m-price">$125</p>
+              </div>
+              <p class="m-desc">
+                Mix de lechugas con rebanadas de durazno, queso crema, nueces,
+                jamón serrano y crema balsámica.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Caprese</p>
+                <p class="m-price">$140</p>
+              </div>
+              <p class="m-desc">
+                Rebanadas de tomate y mozzarella, espinacas, crema balsámica y
+                salsa de tomate.
+              </p>
+            </article>
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Waldorf</p>
+                <p class="m-price">$150</p>
+              </div>
+              <p class="m-desc">
+                Mix de lechugas con nueces, manzana verde, arándanos, mayonesa
+                Waldorf, apio y pollo a la plancha.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <div class="cat-header">
+            <p class="cat-name">El Caldero — Sopas</p>
+            <div class="cat-line"></div>
+          </div>
+          <div class="cat-grid">
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Sopa de Tortilla</p>
+                <p class="m-price">$120</p>
+              </div>
+              <p class="m-desc">
+                Clásica sopa de tortilla al estilo de la casa.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Sopa de Tomate</p>
+                <p class="m-price">$135</p>
+              </div>
+              <p class="m-desc">
+                Cremosa sopa de tomate acompañada con sándwich de queso fundido.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <div class="cat-header">
+            <p class="cat-name">Platos de Gran Calado — Fuertes</p>
+            <div class="cat-line"></div>
+          </div>
+          <div class="cat-grid">
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Steak et Frites</p>
+                <p class="m-price">$435</p>
+              </div>
+              <p class="m-desc">
+                Jugoso Rib-eye con reducción de champiñones y papas cambray
+                trufadas.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span
+                ><span class="m-tag popular">Chef's Pick</span>
+              </div>
+            </article>
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Salmón Mezcalita</p>
+                <p class="m-price">$285</p>
+              </div>
+              <p class="m-desc">
+                Salmón en reducción de naranja y mezcal, acompañado con ensalada
+                de frutos rojos y papas de la casa.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span
+                ><span class="m-tag nuevo">Del mar</span>
+              </div>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Lasaña del Naufragio</p>
+                <p class="m-price">$250</p>
+              </div>
+              <p class="m-desc">
+                Capas de pasta con boloñesa de la casa, mozzarella, espinacas,
+                crema ácida y ensalada de frutos rojos.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <div class="cat-header">
+            <p class="cat-name">
+              El Botín del Naufragio — Burgers & Sándwiches
+            </p>
+            <div class="cat-line"></div>
+          </div>
+          <div class="cat-grid">
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Naufragio's Cheeseburger</p>
+                <p class="m-price">$195</p>
+              </div>
+              <p class="m-desc">
+                Hamburguesa hecha en casa en pan brioche, tomate, lechuga, aros
+                de cebolla y papas a la francesa.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span
+                ><span class="m-tag popular">Más pedida</span>
+              </div>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">La Consentida del Capitán</p>
+                <p class="m-price">$167</p>
+              </div>
+              <p class="m-desc">
+                Jamón de pavo y gratinado de queso manchego en pan de masa
+                madre, tomate cherry, lechuga, cebolla caramelizada y mayonesa
+                habanero con papas de la casa.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">La Intensa de la Bruma</p>
+                <p class="m-price">$195</p>
+              </div>
+              <p class="m-desc">
+                Sándwich de jamón serrano en pan de masa madre, mayonesa de
+                habanero, balsámico, miel, queso azul y tomate deshidratado con
+                ensalada de frutos rojos.
+              </p>
+            </article>
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Hot Honey Chicken Sandwich</p>
+                <p class="m-price">$195</p>
+              </div>
+              <p class="m-desc">
+                Pollo frito bañado en habanero hot honey sobre nuestro pan de
+                caja, lechuga, aderezo ranch y papas a la francesa.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span
+                ><span class="m-tag nuevo">Exclusivo</span>
+              </div>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Chapata de Pollo al Chipotle</p>
+                <p class="m-price">$175</p>
+              </div>
+              <p class="m-desc">
+                Pechuga de pollo al chipotle en pan chapata, cebolla
+                caramelizada, tomate, tocino, lechuga y papas a la francesa.
+              </p>
+            </article>
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Arrachera Sandwich</p>
+                <p class="m-price">$225</p>
+              </div>
+              <p class="m-desc">
+                Sándwich de arrachera con cebolla caramelizada, tomate
+                rostizado, guacamole, tocino y papas a la francesa.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <div class="cat-header">
+            <p class="cat-name">Los Galeones — Tacos & Burrito</p>
+            <div class="cat-line"></div>
+          </div>
+          <div class="cat-grid">
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Tacos de Arrachera (2 pzs)</p>
+                <p class="m-price">$166</p>
+              </div>
+              <p class="m-desc">
+                Dúo de taquitos de arrachera con cebolla caramelizada, nopal
+                asado, gratín de queso y salsa de chile guajillo.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span
+                ><span class="m-tag chef">Regional</span>
+              </div>
+            </article>
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Tacos Crucero (2 pzs)</p>
+                <p class="m-price">$215</p>
+              </div>
+              <p class="m-desc">
+                Dúo de taquitos de camarón y arrachera con gratinado de queso,
+                guacamole y salsa de chile guajillo.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span
+                ><span class="m-tag popular">Mar y tierra</span>
+              </div>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Bonny &amp; Read</p>
+                <p class="m-price">$120</p>
+              </div>
+              <p class="m-desc">
+                Taco en tortilla de harina de camarón capeado con mayonesa
+                habanero.
+              </p>
+              <div class="m-tags"><span class="m-tag nuevo">Del mar</span></div>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Península (2 pzs)</p>
+                <p class="m-price">$135</p>
+              </div>
+              <p class="m-desc">
+                Dúo de taquitos capeados de la pesca del día con pico de gallo,
+                guacamole y aderezo chipotle.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Burrito de Arrachera</p>
+                <p class="m-price">$195</p>
+              </div>
+              <p class="m-desc">
+                Burrito de arrachera con cebolla caramelizada, pimientos y
+                champiñones, papas cambray y ensalada de frutos rojos.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ BAR ══ -->
+      <div
+        class="menu-panel"
+        id="panel-bar"
+        role="tabpanel"
+        aria-labelledby="tab-bar"
+      >
+        <div class="menu-category">
+          <div class="cat-header">
+            <p class="cat-name">Selección del Capitán — Cócteles de Autor</p>
+            <div class="cat-line"></div>
+          </div>
+          <div class="cat-grid">
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">La Mezcalita</p>
+                <p class="m-price">$165</p>
+              </div>
+              <p class="m-desc">Mezcal, jamaica, jugo de limón y controy.</p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span
+                ><span class="m-tag nuevo">Autor</span>
+              </div>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Moscow Mule</p>
+                <p class="m-price">$120</p>
+              </div>
+              <p class="m-desc">
+                Ketel One, jugo de limón y cerveza de jengibre.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Spiced Margarita</p>
+                <p class="m-price">$155</p>
+              </div>
+              <p class="m-desc">
+                Don Julio, Ancho Reyes, jugo de limón, controy y chile serrano.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <div class="cat-header">
+            <p class="cat-name">Clásicos de Bar</p>
+            <div class="cat-line"></div>
+          </div>
+          <div class="cat-grid">
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Margarita</p>
+                <p class="m-price">$135</p>
+              </div>
+              <p class="m-desc">José Cuervo, jugo de limón, controy y sal.</p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Mojito</p>
+                <p class="m-price">$135</p>
+              </div>
+              <p class="m-desc">
+                Bacardí, yerbabuena, jarabe simple y agua mineral.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Piña Colada</p>
+                <p class="m-price">$135</p>
+              </div>
+              <p class="m-desc">Havana 3, jugo de piña y crema de coco.</p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Paloma</p>
+                <p class="m-price">$145</p>
+              </div>
+              <p class="m-desc">
+                José Cuervo, jugo de limón, pizca de sal, jugo de toronja y agua
+                mineral.
+              </p>
+            </article>
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Michelada</p>
+                <p class="m-price">$115</p>
+              </div>
+              <p class="m-desc">
+                Modelo Negra, jugo de limón, salsa Valentina, salsa inglesa,
+                salsa Maggi y sal.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span
+                ><span class="m-tag popular">Más pedida</span>
+              </div>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Gin &amp; Tonic</p>
+                <p class="m-price">$115</p>
+              </div>
+              <p class="m-desc">
+                Tanqueray, cordial de romero-toronja y tónica.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Gin Basil Smash</p>
+                <p class="m-price">$140</p>
+              </div>
+              <p class="m-desc">
+                Tanqueray, albahaca, jugo de limón y jarabe simple.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Bloody Mary</p>
+                <p class="m-price">$145</p>
+              </div>
+              <p class="m-desc">
+                Smirnoff, pizca de sal y pimienta, salsa inglesa, Tabasco, jugo
+                de limón y jugo de tomate.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <div class="cat-header">
+            <p class="cat-name">Bitácora de la Taberna — Sofisticados</p>
+            <div class="cat-line"></div>
+          </div>
+          <div class="cat-grid">
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Carajillo 43</p>
+                <p class="m-price">$135</p>
+              </div>
+              <p class="m-desc">Espresso y Licor 43.</p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Campari Spritz</p>
+                <p class="m-price">$150</p>
+              </div>
+              <p class="m-desc">Campari, vino espumoso y agua mineral.</p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Aperol Spritz</p>
+                <p class="m-price">$135</p>
+              </div>
+              <p class="m-desc">Aperol, vino espumoso y agua mineral.</p>
+            </article>
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Negroni</p>
+                <p class="m-price">$185</p>
+              </div>
+              <p class="m-desc">Beefeater, sweet vermouth y Campari.</p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span
+                ><span class="m-tag nuevo">Autor</span>
+              </div>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Espresso Martini</p>
+                <p class="m-price">$125</p>
+              </div>
+              <p class="m-desc">Espresso, Kahlúa, vodka y jarabe simple.</p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Vermouth &amp; Soda</p>
+                <p class="m-price">$125</p>
+              </div>
+              <p class="m-desc">Martini Vermouth Rosso y agua mineral.</p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Mimosa</p>
+                <p class="m-price">$110</p>
+              </div>
+              <p class="m-desc">Jugo de naranja, controy y vino espumoso.</p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Campari O.J.</p>
+                <p class="m-price">$105</p>
+              </div>
+              <p class="m-desc">Campari, jugo de naranja y agua mineral.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <div class="cat-header">
+            <p class="cat-name">Brisa del Muelle — Sin Alcohol (0% ABV)</p>
+            <div class="cat-line"></div>
+          </div>
+          <div class="cat-grid">
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Espresso Tonic</p>
+                <p class="m-price">$95</p>
+              </div>
+              <p class="m-desc">
+                Shot de espresso, jarabe simple, agua tónica y splash de jugo de
+                naranja.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Mockjito</p>
+                <p class="m-price">$110</p>
+              </div>
+              <p class="m-desc">
+                Té verde, yerbabuena, jarabe simple y jugo de limón.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Ginger &amp; Fred</p>
+                <p class="m-price">$110</p>
+              </div>
+              <p class="m-desc">
+                Jugo de toronja, naranja, arándanos y ginger-ale.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Pink Grapefruit</p>
+                <p class="m-price">$110</p>
+              </div>
+              <p class="m-desc">
+                Jugo de toronja, granadina y Peychaud's bitter (opcional).
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Roy Rogers</p>
+                <p class="m-price">$95</p>
+              </div>
+              <p class="m-desc">Jugo de naranja, granadina y ginger-ale.</p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">San Francisco</p>
+                <p class="m-price">$85</p>
+              </div>
+              <p class="m-desc">Jugo de piña, naranja y granadina.</p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Iced Tea &amp; Ginger w/O.J.</p>
+                <p class="m-price">$65</p>
+              </div>
+              <p class="m-desc">Té helado, jengibre y jugo de naranja.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <div class="cat-header">
+            <p class="cat-name">El Faro Cafetero</p>
+            <div class="cat-line"></div>
+          </div>
+          <div class="cat-grid">
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Espresso</p>
+                <p class="m-price">$35</p>
+              </div>
+              <p class="m-desc">
+                Shot concentrado de café de especialidad. Doble: $45.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Americano</p>
+                <p class="m-price">$45</p>
+              </div>
+              <p class="m-desc">
+                Espresso alargado con agua caliente. Suave y aromático.
+              </p>
+            </article>
+            <article class="m-card fav">
+              <div class="fav-badge">★ Favorito</div>
+              <div class="m-card-top">
+                <p class="m-name">Latte</p>
+                <p class="m-price">$77</p>
+              </div>
+              <p class="m-desc">
+                Espresso con leche vaporizada artesanalmente.
+              </p>
+              <div class="m-tags">
+                <span class="m-tag fav-tag">★ Favorito</span>
+              </div>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Cappuccino</p>
+                <p class="m-price">$70</p>
+              </div>
+              <p class="m-desc">
+                Espresso con leche vaporizada y espuma cremosa.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Flat White</p>
+                <p class="m-price">$75</p>
+              </div>
+              <p class="m-desc">Espresso doble con leche micro-vaporizada.</p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Moka</p>
+                <p class="m-price">$65</p>
+              </div>
+              <p class="m-desc">Espresso con chocolate y leche vaporizada.</p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Chai Latte</p>
+                <p class="m-price">$65</p>
+              </div>
+              <p class="m-desc">Té chai especiado con leche vaporizada.</p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Té Helado</p>
+                <p class="m-price">$55</p>
+              </div>
+              <p class="m-desc">Té helado artesanal de la casa.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <div class="cat-header">
+            <p class="cat-name">Cerveza Artesanal — Cervecería Barraza</p>
+            <div class="cat-line"></div>
+          </div>
+          <div class="cat-grid">
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Apistolita (Amber)</p>
+                <p class="m-price">$95</p>
+              </div>
+              <p class="m-desc">
+                Cerveza artesanal tipo Amber de Cervecería Barraza. Cuerpo medio
+                y notas caramelizadas.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">67 Ninjas (Stout)</p>
+                <p class="m-price">$95</p>
+              </div>
+              <p class="m-desc">
+                Stout oscura con notas de café y chocolate. Cuerpo robusto y
+                cremoso.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Rogelio Feliz (Blonde)</p>
+                <p class="m-price">$95</p>
+              </div>
+              <p class="m-desc">
+                Blonde ale ligera y refrescante, ideal para el calor de
+                Mazatlán.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Caballo Bayo (IPA)</p>
+                <p class="m-price">$95</p>
+              </div>
+              <p class="m-desc">
+                IPA con lúpulo aromático y amargor equilibrado de Cervecería
+                Barraza.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <div class="cat-header">
+            <p class="cat-name">Cervezas Comerciales &amp; Refrescos</p>
+            <div class="cat-line"></div>
+          </div>
+          <div class="cat-grid">
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Pacifico Clara / Suave / Light</p>
+                <p class="m-price">$55</p>
+              </div>
+              <p class="m-desc">
+                Cerveza Pacífico en sus tres presentaciones. Ballena: $75.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Corona / Victoria</p>
+                <p class="m-price">$55</p>
+              </div>
+              <p class="m-desc">
+                Opciones nacionales clásicas, siempre bien frías.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Modelo Especial / Negra</p>
+                <p class="m-price">$65</p>
+              </div>
+              <p class="m-desc">
+                Modelo en sus versiones clara y oscura. Michelob Ultra: $65.
+              </p>
+            </article>
+            <article class="m-card">
+              <div class="m-card-top">
+                <p class="m-name">Refrescos &amp; Aguas</p>
+                <p class="m-price">desde $23</p>
+              </div>
+              <p class="m-desc">
+                Coca-Cola, Fanta, Sprite, Fresca ($57). Agua mineral/tónica
+                ($50). Limonada/Naranjada ($50). Ginger Ale ($65). Cerveza de
+                Jengibre ($95).
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRIP -->
+    <div class="exp-strip">
+      <img src="./img/Recurso-17.webp" alt="" class="exp-logo" />
+      <div class="exp-center">
+        <p class="exp-q">
+          "No se naufraga solo. Aquí, cada visita es una invitación a sentirse
+          parte de nuestra gran familia."
+        </p>
+        <p class="exp-sub">
+          El Naufragio Food & Drinks · Marina Mazatlán · Est. 2023
+        </p>
+      </div>
+      <img
+        src="./img/Recurso-17.webp"
+        alt="Strip decorativo con logo de El Naufragio"
+        class="exp-logo r"
+      />
+    </div>
+
+    <!-- GALERIA -->
+    <section class="galeria" id="galeria">
+      <div class="gal-intro">
+        <div class="reveal-l">
+          <p class="sec-label">Nuestro Espacio</p>
+          <h2 class="sec-title">Ambiente &<br /><em>Experiencia</em></h2>
+          <div class="divider"></div>
+
+          <p class="gal-intro-text">
+            Nuestro ambiente fusiona lo vintage con lo moderno, creando un
+            espacio acogedor y único que invita a relajarse. Arte local, madera,
+            cuero y luz cálida se combinan para transportarte al corazón náutico
+            de Mazatlán.
+          </p>
+        </div>
+
+        <div class="reveal-r delay-1 gal-features-wrap">
+          <div class="gal-feature-card burnt-border">
+            <p class="gal-feature-title">Ambiente</p>
+            <p class="gal-feature-desc">
+              Vintage náutico que fusiona lo antiguo con lo contemporáneo para
+              una experiencia inmersiva única.
+            </p>
+          </div>
+
+          <div class="gal-feature-card cyan-border">
+            <p class="gal-feature-title">Arte Local</p>
+            <p class="gal-feature-desc">
+              Integramos arte local en nuestro diseño, apoyando a la comunidad
+              artística de Mazatlán.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="gal-grid reveal-r delay-2">
+        <div class="g-item">
+          <img
+            src="./img/Señaletica.webp"
+            alt="El Naufragio Food &amp; Drinks"
+            class="g-img"
+            loading="lazy"
+          />
+          <div class="g-overlay">
+            <p class="g-lbl">
+              <span>El Naufragio</span>Food &amp; Drinks · Marina Mazatlán
+            </p>
+          </div>
+        </div>
+        <div class="g-item">
+          <img src="./img/Avotoast.webp" alt="Avocado Toast" class="g-img" />
+          <div class="g-overlay">
+            <p class="g-lbl"><span>Cocina</span>Avocado Toast</p>
+          </div>
+        </div>
+        <div class="g-item">
+          <img
+            src="./img/BloodyMary.webp"
+            alt="Bloody Mary en la Marina"
+            class="g-img"
+            loading="lazy"
+          />
+          <div class="g-overlay">
+            <p class="g-lbl"><span>Bar</span>Bloody Mary · Vista a la Marina</p>
+          </div>
+        </div>
+        <div class="g-item">
+          <img
+            src="./img/Experiencia.webp"
+            alt="Atención en mesa"
+            class="g-img"
+            loading="lazy"
+          />
+          <div class="g-overlay">
+            <p class="g-lbl"><span>Servicio</span>Atención personalizada</p>
+          </div>
+        </div>
+        <div class="g-item">
+          <img
+            src="./img/Terraza.webp"
+            alt="Clientes en terraza"
+            class="g-img"
+            loading="lazy"
+          />
+          <div class="g-overlay">
+            <p class="g-lbl"><span>Terraza</span>El mejor plan con amigos</p>
+          </div>
+        </div>
+        <div class="g-item">
+          <img
+            src="./img/Atardecer.webp"
+            alt="Atardecer"
+            class="g-img obj-top"
+            loading="lazy"
+          />
+          <div class="g-overlay">
+            <p class="g-lbl"><span>Ubicación</span>Marina Mazatlán</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVA -->
+    <section
+      id="reserva"
+      class="sec reserva-sec"
+      aria-labelledby="title-reserva"
+    >
+      <div class="reserva-container reveal">
+        <div class="reserva-head">
+          <p class="sec-label">Planifica tu visita</p>
+          <h2 id="title-reserva" class="sec-title">Reserva tu <em>Mesa</em></h2>
+        </div>
+
+        <form class="form-box" id="booking-form" novalidate>
+          <div class="form-group">
+            <label for="res-name">Nombre Completo</label>
+            <input
+              type="text"
+              id="res-name"
+              name="nombre"
+              placeholder="Ej. Andrés Bautista"
+              required
+              autocomplete="name"
+            />
+            <span class="error-msg" id="err-name"
+              >Por favor, ingresa tu nombre completo.</span
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="res-phone">Teléfono de Contacto</label>
+            <input
+              type="tel"
+              id="res-phone"
+              name="telefono"
+              placeholder="Ej. 6691234567"
+              required
+              autocomplete="tel"
+            />
+            <span class="error-msg" id="err-phone"
+              >Ingresa un número celular válido de 10 dígitos.</span
+            >
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="res-date">Fecha</label>
+              <input type="date" id="res-date" name="fecha" required />
+              <span class="error-msg" id="err-date"
+                >Selecciona una fecha válida.</span
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="res-time">Hora</label>
+              <input
+                type="time"
+                id="res-time"
+                name="hora"
+                min="08:00"
+                max="23:00"
+                required
+              />
+              <span class="error-msg" id="err-time"
+                >Elige una hora entre las 08:00 y las 23:00.</span
+              >
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="res-guests">Número de Personas</label>
+              <input
+                type="number"
+                id="res-guests"
+                name="personas"
+                min="1"
+                max="20"
+                placeholder="2"
+                required
+              />
+              <span class="error-msg" id="err-guests"
+                >Elige un rango entre 1 y 20 personas.</span
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="res-zone">Preferencia de Zona</label>
+              <select id="res-zone" name="zona">
+                <option value="interior">Salón Principal (Interior)</option>
+                <option value="terraza">Terraza con vista a la Marina</option>
+                <option value="barra">Barra / Mixología</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="res-notes"
+              >Notas especiales o Alergias (Opcional)</label
+            >
+            <textarea
+              id="res-notes"
+              name="notas"
+              rows="3"
+              placeholder="Ej. Alergia a los mariscos, silla para bebé, celebración de aniversario..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">Confirmar Reserva</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <div class="map-hint">
+      <div class="map-text">
+        <h3>Encuéntranos en la Marina</h3>
+        <p>
+          Blvd. Marina Mazatlán 2205, Local Int. 12 · Costa Veleros · Mazatlán,
+          Sinaloa
+        </p>
+      </div>
+      <a
+        href="https://maps.app.goo.gl/1VCJCVtQ5pFG8TbY8"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="map-btn"
+        >Ver en Google Maps →</a
+      >
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="ft-top">
+        <div>
+          <img src="./img/Footer.webp" alt="Footer" class="ft-logo" />
+          <p class="ft-desc">
+            Un refugio de sabores en el corazón de la Marina de Mazatlán. Lo
+            único que querrás encontrar en una isla desierta.
+          </p>
+        </div>
+        <div>
+          <p class="ft-title">Navegación</p>
+          <ul class="ft-links">
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#menu">Menú</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#reserva">Reservar</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="ft-title">Horarios</p>
+          <ul class="hours-list">
+            <li>Mié – Sáb <span>12pm – 8pm</span></li>
+            <li>Domingo <span>8:30am – 4pm</span></li>
+            <li>
+              Lun – Mar
+              <span class="text-muted">Cerrado</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="ft-title">Contacto</p>
+          <p class="ft-contact-info">
+            669 270 8827<br />
+            elnaufragio.mzt@gmail.com<br />
+            www.elnaufragio.com.mx<br />
+            <span class="text-buff">@elnaufragio.mzt</span>
+          </p>
+        </div>
+      </div>
+      <div class="ft-bottom">
+        <p class="ft-copy">
+          © 2025 El Naufragio Food & Drinks · Todos los derechos reservados ·
+          Mazatlán, Sinaloa
+        </p>
+        <div class="social-row">
+          <a class="soc" href="#">IG</a>
+          <a class="soc" href="#">FB</a>
+          <a class="soc" href="#">TK</a>
+        </div>
+      </div>
+      <p class="ft-tagline">"Nunca debes naufragar solo"</p>
+    </footer>
+
+    <div id="toast-container"></div>
+    <div id="map"></div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
